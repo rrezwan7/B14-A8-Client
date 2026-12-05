@@ -40,6 +40,28 @@ export default function LoginPage() {
             setPending(false);
         }
     }
+    async function signInWithGoogle() {
+        if (pending) return;
+        setPending(true);
+
+        const next = new URLSearchParams(window.location.search).get("next");
+        const callbackURL = next === "/dashboard" ? "/dashboard" : "/";
+
+        try {
+            const { error } = await authClient.signIn.social({
+                provider: "google",
+                callbackURL,
+            });
+
+            if (error) {
+                toast.error(error.message || "Could not start Google sign-in.");
+                setPending(false);
+            }
+        } catch {
+            toast.error("Could not reach StudioSpace. Please try again.");
+            setPending(false);
+        }
+    }
 
     return (
         <main className="mx-auto max-w-md px-6 py-12">
@@ -72,6 +94,15 @@ export default function LoginPage() {
                     {pending ? "Signing in…" : "Sign in"}
                 </Button>
             </form>
+            <Button
+                type="button"
+                variant="outline"
+                className="mt-4 w-full"
+                onClick={signInWithGoogle}
+                disabled={pending}
+            >
+                Continue with Google
+            </Button>
 
             <p className="mt-4 text-sm">
                 New to StudioSpace?{" "}

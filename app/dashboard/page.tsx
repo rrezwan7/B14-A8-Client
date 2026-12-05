@@ -15,7 +15,28 @@ export default function DashboardPage() {
     const router = useRouter();
     const [user, setUser] = useState<Profile | null>(null);
     const [error, setError] = useState("");
+
+    const [linkingGoogle, setLinkingGoogle] = useState(false);
     const [signingOut, setSigningOut] = useState(false);
+    async function connectGoogle() {
+        if (linkingGoogle) return;
+        setLinkingGoogle(true);
+
+        try {
+            const { error } = await authClient.linkSocial({
+                provider: "google",
+                callbackURL: "/dashboard",
+            });
+
+            if (error) {
+                toast.error(error.message || "Could not connect Google.");
+                setLinkingGoogle(false);
+            }
+        } catch {
+            toast.error("Could not reach StudioSpace. Please try again.");
+            setLinkingGoogle(false);
+        }
+    }
 
     async function signOut() {
         setSigningOut(true);
@@ -80,6 +101,15 @@ export default function DashboardPage() {
                 <>
                     <p>Welcome, {user.name}.</p>
                     <p className="text-sm text-muted-foreground">{user.email}</p>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-4"
+                        onClick={connectGoogle}
+                        disabled={linkingGoogle || signingOut}
+                    >
+                        {linkingGoogle ? "Connecting…" : "Connect Google"}
+                    </Button>
                     <Button
                         variant="outline"
                         className="mt-4"

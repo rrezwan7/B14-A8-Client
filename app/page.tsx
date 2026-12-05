@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type Studio = {
@@ -66,6 +67,29 @@ export default function HomePage() {
                 <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
               </CardContent>
             </Card>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="categories-heading" className="mt-12">
+        <h2 id="categories-heading" className="mb-4 text-2xl font-semibold">
+          Browse by studio category
+        </h2>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { label: "Photo Studios", category: "Photo Studio" },
+            { label: "Sound Stages", category: "Film Stage" },
+            { label: "Podcast Rooms", category: "Podcast Lounge" },
+            { label: "Music Suites", category: "Music Suite" },
+            { label: "Art Workshops", category: "Workshop" },
+          ].map(({ label, category }) => (
+            <Link
+              key={category}
+              href={`/studios?category=${encodeURIComponent(category)}`}
+              className="rounded-xl border bg-card p-5 font-medium text-card-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {label}
+            </Link>
           ))}
         </div>
       </section>

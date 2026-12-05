@@ -33,8 +33,7 @@ export default function LoginPage() {
             }
 
             toast.success("Signed in successfully.");
-            const next = new URLSearchParams(window.location.search).get("next");
-            router.replace(next === "/dashboard" ? "/dashboard" : "/");
+            router.replace(getAfterSignInPath(window.location.search));
         } catch {
             toast.error("Could not reach StudioSpace. Please try again.");
         } finally {

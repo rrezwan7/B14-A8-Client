@@ -1,0 +1,6 @@
+const privateRoutes = new Set(["/dashboard", "/my-listings"]);
+
+export function getAfterSignInPath(search: string): string {
+    const next = new URLSearchParams(search).get("next");
+    return next && privateRoutes.has(next) ? next : "/";
+}

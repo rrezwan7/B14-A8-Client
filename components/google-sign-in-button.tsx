@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { getAfterSignInPath } from "@/lib/after-sign-in";
 
 export function GoogleSignInButton({ disabled = false }: { disabled?: boolean }) {
   const [pending, setPending] = useState(false);
@@ -12,10 +13,10 @@ export function GoogleSignInButton({ disabled = false }: { disabled?: boolean })
     setPending(true);
 
     try {
-      const next = new URLSearchParams(window.location.search).get("next");
+
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: next === "/dashboard" ? "/dashboard" : "/",
+        callbackURL: getAfterSignInPath(window.location.search),
       });
 
       if (error) {

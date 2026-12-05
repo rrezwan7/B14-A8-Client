@@ -1,0 +1,80 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+type Listing = {
+    _id: string;
+    title: string;
+    location: string;
+    hourlyRate: number;
+};
+
+export default function MyListingsPage() {
+    const router = useRouter();
+    const [listings, setListings] = useState<Listing[] | null>(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadListings() {
+            try {
+                const response = await fetch("/api/my-listings", {
+                    cache: "no-store",
+                    signal: controller.signal,
+                });
+
+                if (response.status === 401) {
+                    router.replace("/login?next=/my-listings");
+                    return;
+                }
+
+                if (!response.ok) throw new Error("Could not load listings.");
+
+                const data: Listing[] = await response.json();
+                setListings(data);
+            } catch {
+                if (!controller.signal.aborted) {
+                    setError("Could not load your listings. Refresh to try again.");
+                }
+            }
+        }
+
+        void loadListings();
+        return () => controller.abort();
+    }, [router]);
+
+    return (
+        <main className="mx-auto max-w-4xl px-6 py-12">
+            <h1 className="mb-6 text-3xl font-bold">My studio listings</h1>
+
+            {error ? (
+                <p role="alert">{error}</p>
+            ) : listings === null ? (
+                <p role="status">Loading your listings…</p>
+            ) : listings.length === 0 ? (
+                <div className="space-y-2">
+                    <p>You haven’t listed a studio yet.</p>
+                    <Link href="/dashboard" className="underline">Back to dashboard</Link>
+                </div>
+            ) : (
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {listings.map((studio) => (
+                        <Card key={studio._id}>
+                            <CardHeader>
+                                <CardTitle>{studio.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p>{studio.location}</p>
+                                <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            )}
+        </main>
+    );
+}

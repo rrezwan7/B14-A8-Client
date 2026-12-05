@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authClient } from "../../lib/auth-client";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -103,6 +104,7 @@ export default function RegisterPage() {
                     {pending ? "Creating account…" : "Create account"}
                 </Button>
             </form>
+            <GoogleSignInButton disabled={pending} />
 
             <p className="mt-4">
                 Already have an account? <Link className="underline" href="/login">Sign in</Link>

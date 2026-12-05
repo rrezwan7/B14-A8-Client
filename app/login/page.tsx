@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 
 export default function LoginPage() {
     const router = useRouter();
@@ -37,28 +38,6 @@ export default function LoginPage() {
         } catch {
             toast.error("Could not reach StudioSpace. Please try again.");
         } finally {
-            setPending(false);
-        }
-    }
-    async function signInWithGoogle() {
-        if (pending) return;
-        setPending(true);
-
-        const next = new URLSearchParams(window.location.search).get("next");
-        const callbackURL = next === "/dashboard" ? "/dashboard" : "/";
-
-        try {
-            const { error } = await authClient.signIn.social({
-                provider: "google",
-                callbackURL,
-            });
-
-            if (error) {
-                toast.error(error.message || "Could not start Google sign-in.");
-                setPending(false);
-            }
-        } catch {
-            toast.error("Could not reach StudioSpace. Please try again.");
             setPending(false);
         }
     }
@@ -94,15 +73,7 @@ export default function LoginPage() {
                     {pending ? "Signing in…" : "Sign in"}
                 </Button>
             </form>
-            <Button
-                type="button"
-                variant="outline"
-                className="mt-4 w-full"
-                onClick={signInWithGoogle}
-                disabled={pending}
-            >
-                Continue with Google
-            </Button>
+            <GoogleSignInButton disabled={pending} />
 
             <p className="mt-4 text-sm">
                 New to StudioSpace?{" "}

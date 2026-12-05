@@ -2,6 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 
 type Profile = {
     name: string;
@@ -12,6 +15,28 @@ export default function DashboardPage() {
     const router = useRouter();
     const [user, setUser] = useState<Profile | null>(null);
     const [error, setError] = useState("");
+    const [signingOut, setSigningOut] = useState(false);
+
+    async function signOut() {
+        setSigningOut(true);
+
+        try {
+            const { error } = await authClient.signOut();
+
+            if (error) {
+                toast.error(error.message || "Could not sign out. Please try again.");
+                return;
+            }
+
+            setUser(null);
+            toast.success("Signed out.");
+            router.replace("/login");
+        } catch {
+            toast.error("Could not reach StudioSpace. Please try again.");
+        } finally {
+            setSigningOut(false);
+        }
+    }
 
     useEffect(() => {
         const controller = new AbortController();
@@ -55,6 +80,14 @@ export default function DashboardPage() {
                 <>
                     <p>Welcome, {user.name}.</p>
                     <p className="text-sm text-muted-foreground">{user.email}</p>
+                    <Button
+                        variant="outline"
+                        className="mt-4"
+                        onClick={signOut}
+                        disabled={signingOut}
+                    >
+                        {signingOut ? "Signing out…" : "Sign out"}
+                    </Button>
                 </>
             ) : (
                 <p role="status">Loading your profile…</p>

@@ -1,4 +1,4 @@
-const privateRoutes = new Set(["/dashboard", "/my-listings", "/add-studio"]);
+const privateRoutes = new Set(["/dashboard", "/my-listings", "/add-studio", "/my-bookings"]);
 
 export function getAfterSignInPath(search: string): string {
     const next = new URLSearchParams(search).get("next");

@@ -8,6 +8,7 @@ import { Aperture } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/site-theme";
 
 const publicLinks = [
     { href: "/", label: "Home" },
@@ -74,6 +75,7 @@ export function SiteHeader() {
                         );
                     })}
                 </nav>
+                <ThemeToggle />
 
                 {isPending ? (
                     <span aria-label="Loading account" className="size-8 animate-pulse rounded-full bg-muted" />

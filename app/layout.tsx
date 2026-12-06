@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
-import { Toaster } from "sonner";
+import { SiteTheme } from "@/components/site-theme";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -23,15 +23,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en" suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <Suspense fallback={<div className="h-16 border-b" />}>
-          <SiteHeader />
-        </Suspense>
-        {children}
-        <Toaster position="top-right" richColors />
+        <SiteTheme>
+          <Suspense fallback={<div className="h-16 border-b" />}>
+            <SiteHeader />
+          </Suspense>
+          {children}
+        </SiteTheme>
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -89,7 +89,12 @@ export default function MyListingsPage() {
 
     return (
         <main className="mx-auto max-w-4xl px-6 py-12">
-            <h1 className="mb-6 text-3xl font-bold">My studio listings</h1>
+            <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <h1 className="text-3xl font-bold">My studio listings</h1>
+                <Link href="/add-studio" className={buttonVariants()}>
+                    Add new studio
+                </Link>
+            </header>
 
             {error ? (
                 <p role="alert">{error}</p>

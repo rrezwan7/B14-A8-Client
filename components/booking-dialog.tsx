@@ -55,7 +55,12 @@ export function BookingDialog({ studioId, title, hourlyRate }: BookingDialogProp
                     endAt: end.toISOString(),
                 }),
             });
-
+            if (response.status === 401) {
+                toast.info("Sign in to book this studio.");
+                const next = encodeURIComponent(`/studios/${studioId}`);
+                router.push(`/login?next=${next}`);
+                return;
+            }
             const result = await response.json();
             if (!response.ok) {
                 throw new Error(result.message || "Could not book this studio.");

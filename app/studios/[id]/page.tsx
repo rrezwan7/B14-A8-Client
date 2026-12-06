@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BookingDialog } from "@/components/booking-dialog";
 
 type Studio = {
     title: string;
@@ -82,6 +83,7 @@ async function StudioDetails({ params }: PageProps) {
                     <p className="mt-2">The host hasn’t listed any amenities yet.</p>
                 )}
             </section>
+            <BookingDialog studioId={id} title={studio.title} hourlyRate={studio.hourlyRate} />
         </article>
     );
 }

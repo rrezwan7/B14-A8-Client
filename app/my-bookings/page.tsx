@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Booking = {
     _id: string;
@@ -24,7 +26,44 @@ export default function MyBookingsPage() {
     const router = useRouter();
     const [bookings, setBookings] = useState<Booking[] | null>(null);
     const [error, setError] = useState("");
+    const [cancellingId, setCancellingId] = useState<string | null>(null);
 
+    async function cancelBooking(id: string) {
+        if (cancellingId) return;
+        setCancellingId(id);
+
+        try {
+            const response = await fetch(`/api/bookings/${id}/cancel`, {
+                method: "PATCH",
+            });
+
+            if (response.status === 401) {
+                router.replace("/login?next=/my-bookings");
+                return;
+            }
+
+            if (response.status === 409) {
+                toast.error("This booking is no longer pending. Refresh to see its status.");
+                return;
+            }
+
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.message || "Could not cancel the booking.");
+            }
+
+            setBookings((current) =>
+                current?.map((booking) =>
+                    booking._id === id ? { ...booking, status: result.status } : booking
+                ) ?? null
+            );
+            toast.success("Booking cancelled.");
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not cancel the booking.");
+        } finally {
+            setCancellingId(null);
+        }
+    }
     useEffect(() => {
         const controller = new AbortController();
 
@@ -87,6 +126,17 @@ export default function MyBookingsPage() {
                                 <p>From <time dateTime={booking.startAt}>{dateTime.format(new Date(booking.startAt))}</time></p>
                                 <p>To <time dateTime={booking.endAt}>{dateTime.format(new Date(booking.endAt))}</time></p>
                                 <p className="font-medium">${booking.hourlyRate} / hr</p>
+                                {booking.status === "Pending" && (
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        className="mt-3"
+                                        disabled={cancellingId !== null}
+                                        onClick={() => cancelBooking(booking._id)}
+                                    >
+                                        {cancellingId === booking._id ? "Cancelling…" : "Cancel booking"}
+                                    </Button>
+                                )}
                             </CardContent>
                         </Card>
                     ))}

@@ -71,6 +71,13 @@ export default function MyListingsPage() {
                                 <p>{studio.location}</p>
                                 <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
                             </CardContent>
+                            <Link
+                                href={`/studios/edit/${studio._id}`}
+                                aria-label={`Edit ${studio.title}`}
+                                className="mt-3 inline-block font-medium underline underline-offset-4"
+                            >
+                                Edit studio
+                            </Link>
                         </Card>
                     ))}
                 </div>

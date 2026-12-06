@@ -3,18 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
+import { buttonVariants } from "@/components/ui/button";
+import { StudioCard, type Studio } from "@/components/studio-card";
 const categories = ["Photo Studio", "Film Stage", "Podcast Lounge", "Music Suite", "Workshop"];
 
-type Studio = {
-    _id: string;
-    title: string;
-    category: string;
-    location: string;
-    hourlyRate: number;
-};
 
 function StudioResults({ category }: { category: string }) {
     const [studios, setStudios] = useState<Studio[]>([]);
@@ -62,23 +54,7 @@ function StudioResults({ category }: { category: string }) {
     return (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {studios.map((studio) => (
-                <Card key={studio._id}>
-                    <CardHeader>
-                        <p className="text-sm text-muted-foreground">{studio.category}</p>
-                        <CardTitle>{studio.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p>{studio.location}</p>
-                        <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
-                        <Link
-                            href={`/studios/${studio._id}`}
-                            aria-label={`View details for ${studio.title}`}
-                            className="mt-3 inline-block font-medium underline underline-offset-4"
-                        >
-                            View details
-                        </Link>
-                    </CardContent>
-                </Card>
+                <StudioCard key={studio._id} studio={studio} />
             ))}
         </div>
     );
@@ -91,14 +67,14 @@ function ExploreStudios() {
         <>
             <nav aria-label="Studio categories" className="my-6 flex flex-wrap gap-2">
                 {["", ...categories].map((value) => (
-                    <Button key={value} asChild variant={category === value ? "default" : "outline"}>
-                        <Link
-                            href={value ? `/studios?category=${encodeURIComponent(value)}` : "/studios"}
-                            aria-current={category === value ? "page" : undefined}
-                        >
-                            {value || "All studios"}
-                        </Link>
-                    </Button>
+                    <Link
+                        key={value}
+                        href={value ? `/studios?category=${encodeURIComponent(value)}` : "/studios"}
+                        aria-current={category === value ? "page" : undefined}
+                        className={buttonVariants({ variant: category === value ? "default" : "outline" })}
+                    >
+                        {value || "All studios"}
+                    </Link>
                 ))}
             </nav>
 

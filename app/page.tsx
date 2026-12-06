@@ -2,16 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { StudioCard, type Studio } from "@/components/studio-card";
 import { StudioHero } from "@/components/studio-hero";
 
-type Studio = {
-  _id: string;
-  title: string;
-  category: string;
-  location: string;
-  hourlyRate: number;
-};
+
 
 export default function HomePage() {
   const [studios, setStudios] = useState<Studio[]>([]);
@@ -60,23 +54,7 @@ export default function HomePage() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {studios.map((studio) => (
-            <Card key={studio._id}>
-              <CardHeader>
-                <p className="text-sm text-muted-foreground">{studio.category}</p>
-                <CardTitle>{studio.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>{studio.location}</p>
-                <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
-                <Link
-                  href={`/studios/${studio._id}`}
-                  aria-label={`View details for ${studio.title}`}
-                  className="mt-3 inline-block font-medium underline underline-offset-4"
-                >
-                  View details
-                </Link>
-              </CardContent>
-            </Card>
+            <StudioCard key={studio._id} studio={studio} />
           ))}
         </div>
       </section>

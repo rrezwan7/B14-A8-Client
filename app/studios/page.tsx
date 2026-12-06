@@ -70,6 +70,13 @@ function StudioResults({ category }: { category: string }) {
                     <CardContent>
                         <p>{studio.location}</p>
                         <p className="mt-2 font-medium">${studio.hourlyRate} / hr</p>
+                        <Link
+                            href={`/studios/${studio._id}`}
+                            aria-label={`View details for ${studio.title}`}
+                            className="mt-3 inline-block font-medium underline underline-offset-4"
+                        >
+                            View details
+                        </Link>
                     </CardContent>
                 </Card>
             ))}

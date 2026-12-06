@@ -4,6 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 type Listing = {
     _id: string;
@@ -16,6 +29,33 @@ export default function MyListingsPage() {
     const router = useRouter();
     const [listings, setListings] = useState<Listing[] | null>(null);
     const [error, setError] = useState("");
+
+    const [deletingId, setDeletingId] = useState<string | null>(null);
+
+    async function deleteStudio(studio: Listing) {
+        if (deletingId) return;
+        setDeletingId(studio._id);
+
+        try {
+            const response = await fetch(`/api/studios/${studio._id}`, {
+                method: "DELETE",
+            });
+
+            if (!response.ok) {
+                const result = await response.json();
+                throw new Error(result.message || "Could not delete the studio.");
+            }
+
+            setListings((current) =>
+                current?.filter((listing) => listing._id !== studio._id) ?? null
+            );
+            toast.success(`${studio.title} deleted.`);
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Could not delete the studio.");
+        } finally {
+            setDeletingId(null);
+        }
+    }
 
     useEffect(() => {
         const controller = new AbortController();
@@ -78,6 +118,33 @@ export default function MyListingsPage() {
                             >
                                 Edit studio
                             </Link>
+                            <AlertDialog>
+                                <AlertDialogTrigger render={<Button variant="outline" />}>
+                                    Delete
+                                </AlertDialogTrigger>
+
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>Delete {studio.title}?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            This permanently removes the listing from StudioSpace.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel disabled={deletingId !== null}>
+                                            Cancel
+                                        </AlertDialogCancel>
+                                        <AlertDialogAction
+                                            variant="destructive"
+                                            disabled={deletingId !== null}
+                                            onClick={() => deleteStudio(studio)}
+                                        >
+                                            {deletingId === studio._id ? "Deleting…" : "Delete studio"}
+                                        </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </Card>
                     ))}
                 </div>

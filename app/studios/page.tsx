@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { StudioCard, type Studio } from "@/components/studio-card";
+import { StudioLoader } from "@/components/studio-loader";
+
 const categories = ["Photo Studio", "Film Stage", "Podcast Lounge", "Music Suite", "Workshop"];
 
 
@@ -37,7 +39,7 @@ function StudioResults({ category }: { category: string }) {
         return () => controller.abort();
     }, [category]);
 
-    if (status === "loading") return <p role="status">Loading studios…</p>;
+    if (status === "loading") return <StudioLoader message="Loading studios…" />;
     if (status === "error") return <p role="alert">Could not load studios. Refresh to try again.</p>;
 
     if (studios.length === 0) {

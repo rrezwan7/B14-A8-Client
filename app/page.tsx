@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { StudioCard, type Studio } from "@/components/studio-card";
 import { StudioHero } from "@/components/studio-hero";
-
+import { StudioLoader } from "@/components/studio-loader";
 
 
 export default function HomePage() {
@@ -44,7 +44,7 @@ export default function HomePage() {
           Featured studios
         </h2>
 
-        {status === "loading" && <p role="status">Loading studios…</p>}
+        <StudioLoader message="Loading studios…" />
         {status === "error" && (
           <p role="alert">Could not load featured studios. Refresh to try again.</p>
         )}

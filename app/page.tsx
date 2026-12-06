@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { StudioHero } from "@/components/studio-hero";
 
 type Studio = {
   _id: string;
@@ -42,7 +43,7 @@ export default function HomePage() {
 
 
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="text-4xl font-bold">StudioSpace</h1>
+      <StudioHero />
 
       <section aria-labelledby="featured-heading" className="mt-10">
         <h2 id="featured-heading" className="mb-4 text-2xl font-semibold">

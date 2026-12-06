@@ -103,7 +103,7 @@ export function SiteFooter() {
 
             <div className="border-t">
                 <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-6 py-4 text-xs text-muted-foreground">
-                    <p>© {new Date().getFullYear()} StudioSpace. All rights reserved.</p>
+                    <p>© 2026 StudioSpace. All rights reserved.</p>
                     <p>Booking terms: review the hourly rate and deposit before requesting a slot.</p>
                 </div>
             </div>

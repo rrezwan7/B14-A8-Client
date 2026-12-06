@@ -43,8 +43,8 @@ export default function HomePage() {
         <h2 id="featured-heading" className="mb-4 text-2xl font-semibold">
           Featured studios
         </h2>
+        {status === "loading" && <StudioLoader message="Loading studios…" />}
 
-        <StudioLoader message="Loading studios…" />
         {status === "error" && (
           <p role="alert">Could not load featured studios. Refresh to try again.</p>
         )}

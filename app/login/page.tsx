@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
+import { getAfterSignInPath } from "@/lib/after-sign-in";
 
 export default function LoginPage() {
     const router = useRouter();

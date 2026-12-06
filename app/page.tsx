@@ -39,6 +39,8 @@ export default function HomePage() {
   }, []);
 
   return (
+
+
     <main className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="text-4xl font-bold">StudioSpace</h1>
 
@@ -100,6 +102,26 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <section id="how-it-works" className="mt-12 scroll-mt-28">
+        <h2 className="mb-4 text-2xl font-semibold">How booking works</h2>
+        <ol className="grid list-decimal gap-4 pl-5 sm:grid-cols-2">
+          <li>Explore studios by category and location.</li>
+          <li>Check the hourly rate, amenities, and guest capacity.</li>
+          <li>Choose your start and end times and request a booking.</li>
+          <li>Track your reservation in My Bookings and prepare for your session.</li>
+        </ol>
+      </section>
+
+      <section id="about" className="mt-12 scroll-mt-28">
+        <h2 className="mb-3 text-2xl font-semibold">About StudioSpace</h2>
+        <p className="max-w-2xl">
+          StudioSpace connects creators with local spaces for photography, film,
+          podcasting, music, and workshops. Hosts list their equipment, rates, and
+          capacity so creators can choose a space that fits their next session.
+        </p>
+      </section>
+
     </main>
   );
 }
